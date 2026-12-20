@@ -1,71 +1,17 @@
-# Modrinth Resource Pack Publishing Template
+[![Discord](https://img.shields.io/badge/Discord-Join_the_Community-5865F2?style=for-the-badge&logo=discord&logoColor=5865F2)](https://discord.gg/pWQxunv4eB)
+[![GitHub](https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github)](https://github.com/Nycto9648/Mob-Spawners-Visualized-RoseStacker-ResourcePack)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Support_Me-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=FFDD00)](https://buymeacoffee.com/nyctottv)
 
-This template publishes one resource-pack ZIP to both GitHub Releases and Modrinth whenever a GitHub release is published.
+# 📦 In This Pack
 
-## Resource-pack layout
+This resource adds true connected and glowing ores in a Minecraft resource pack. No mods required. 
 
-Copy the unpacked resource pack into the repository. The workflow finds `pack.mcmeta` automatically, whether it is at the repository root or inside one containing folder.
+![Example](https://cdn.modrinth.com/data/VGneGEiR/images/7aae63c672dc7c08959178a3e9d95d9d738e5cc5.png)
+![Example 2](https://cdn.modrinth.com/data/VGneGEiR/images/271acbc250bc10e16bffa38f7b1d102b4bd1559e.png)
 
-Recommended layout:
+# 🔗 Compatibility
 
-```text
-repository/
-├── .github/
-│   └── workflows/
-│       └── publish.yml
-├── assets/
-├── pack.mcmeta
-├── pack.png
-└── README.md
-```
+This resource pack **will not work properly** with any shader packs. Otherwise, this resource pack should be compatible with your other packs, if it is not working try placing this resource pack above others in your pack list.
 
-Do not commit a manually created release ZIP. The workflow creates it.
-
-## Configure each new repository
-
-Open **Settings → Secrets and variables → Actions**.
-
-Create this repository secret under **Secrets**:
-
-| Secret | Value |
-| --- | --- |
-| `MODRINTH_TOKEN` | A Modrinth personal access token with permission to create versions |
-
-Create these repository variables under **Variables**:
-
-| Variable | Example |
-| --- | --- |
-| `MODRINTH_PROJECT_ID` | `jDHE5lOR` |
-| `PACK_NAME` | `MobDoll` |
-| `MIN_GAME_VERSION` | `1.21.4` |
-| `MAX_GAME_VERSION` | `26.2` |
-
-## Publish a version
-
-1. Commit and push the resource-pack changes.
-2. Create a GitHub release with a unique version tag such as `1.3.3`.
-3. Add a release title and changelog.
-4. Publish the release.
-
-The workflow packages the folder containing `pack.mcmeta`, attaches the ZIP to the GitHub release, and publishes the same ZIP to Modrinth.
-
-## Override compatibility for one release
-
-To override the default Minecraft range, include a line like this in the release notes:
-
-```text
-Minecraft versions: >=1.21.4 <=26.3
-```
-
-If this line is absent, the workflow uses `MIN_GAME_VERSION` through `MAX_GAME_VERSION`.
-
-## Turn this into a GitHub template
-
-1. Push these files to a dedicated GitHub repository.
-2. Open **Settings → General** for that repository.
-3. Enable **Template repository**.
-4. For each new pack, select **Use this template → Create a new repository**.
-5. Copy in the new pack's unpacked files.
-6. Configure that repository's secret and variables.
-
-Never commit the Modrinth token into a file.
+## Bedrock Edition
+This resource pack is designed exclusively for Minecraft: Java Edition. It is not intended for Bedrock Edition, including Minecraft for Windows, Pocket Edition, or any console edition. Compatibility with Java Edition emulators or alternative clients is also not guaranteed. If I could make it work on Bedrock I would, but due to the lack of item definitions on Bedrock it simply is not possible. 
