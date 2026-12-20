@@ -70,7 +70,7 @@ jobs:
 
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-          modrinth-id: VIB2yHNB
+          modrinth-id: VGneGEiR
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
 
           name: Continuum - Ores
