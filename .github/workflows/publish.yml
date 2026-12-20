@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          DEFAULT_VERSIONS=">=1.21.5 <=26.3"
+          DEFAULT_VERSIONS=">=26.3 <=26.3"
           VERSION_LINE="$(printf '%s\n' "$RELEASE_BODY" | sed -nE 's/^[[:space:]]*Minecraft versions:[[:space:]]*(.+)[[:space:]]*$/\1/ip' | head -n 1)"
           GAME_VERSIONS="${VERSION_LINE:-$DEFAULT_VERSIONS}"
 
