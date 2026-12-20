@@ -45,7 +45,7 @@ jobs:
 
           PACK_ROOT="$(dirname "$PACK_META")"
           OUTPUT_DIR="$GITHUB_WORKSPACE/build"
-          OUTPUT_FILE="$OUTPUT_DIR/§d§lConti§5§lnuum.zip"
+          OUTPUT_FILE="$OUTPUT_DIR/Continuum - Ores.zip"
 
           mkdir -p "$OUTPUT_DIR"
 
