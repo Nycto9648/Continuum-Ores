@@ -79,9 +79,10 @@ if(boxFar<boxNear) return;
 float limitDistance=boxFar+0.001;
 ivec2 scenePixel=clamp(ivec2(sceneUV*vec2(size)),ivec2(0),size-1);
 float handDepth=texelFetch(DepthSampler,scenePixel,0).r;
-if(handDepth==1.0) return;
+if(handDepth<=0.0000001 || handDepth>=1.0) return;
 float depth=texture(DepthSampler,sceneUV).r;
-if(depth>0.0000001) {
+if(!(depth>0.0000001 && depth<1.0)) return;
+{
 #ifndef RENDERPEARL_DEPTH_IS_ZERO_TO_ONE
 depth=depth*2.0-1.0;
 #endif
@@ -93,6 +94,7 @@ ivec3 stepDir=ivec3(sign(direction));
 vec3 delta=1.0/max(abs(direction),vec3(0.000001));
 vec3 next=mix(fract(origin),1.0-fract(origin),greaterThan(direction,vec3(0.0)))*delta;
 int previous=cgBlockType(cell);
+if(cgOpaqueMaterial(previous)) return;
 bool startedInside=previous!=0;
 int skipModes=int(cgProjectionEye.w);
 vec3 rgb=vec3(0.0);float transmission=1.0;
@@ -156,6 +158,7 @@ ivec2 artPixel=ivec2(clamp(floor(uv*16.0),vec2(0.0),vec2(15.0)));
 bool edge=border(surfaceCell,surfaceId,hit,axis);
 ivec2 pixel=cgArtAddress(surfaceId,artPixel);
 int surfaceFlags=cgMaterialFlags(surfaceId);
+if((surfaceFlags&1)!=0 && abs(distance-limitDistance)>max(0.002,limitDistance*0.00002)) break;
 vec4 surface= edge ? texelFetch(BorderSampler,pixel,0) : texelFetch(ArtSampler,pixel,0);
 float centerEmission=((surfaceFlags&8)!=0) ? texelFetch(EmissiveSampler,pixel,0).g : 0.0;
 float alpha=surface.a;
