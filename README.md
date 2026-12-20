@@ -1,5 +1,5 @@
 [![Discord](https://img.shields.io/badge/Discord-Join_the_Community-5865F2?style=for-the-badge&logo=discord&logoColor=5865F2)](https://discord.gg/pWQxunv4eB)
-[![GitHub](https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github)](https://github.com/Nycto9648/Mob-Spawners-Visualized-RoseStacker-ResourcePack)
+[![GitHub](https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github)](https://github.com/Nycto9648/Continuum-Ores)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Support_Me-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=FFDD00)](https://buymeacoffee.com/nyctottv)
 
 # 📦 In This Pack
