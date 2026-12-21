@@ -9,10 +9,8 @@
 #include <sodium:chunk_vertex.glsl>
 layout(location = 0) out vec4 v_Color;
 layout(location = 1) out vec2 v_TexCoord;
-#ifdef USE_FOG
 layout(location = 2) out vec2 v_FragDistance;
-layout(location = 3) out float fadeFactor;
-#endif
+layout(location = 3) out float v_fadeFactor;
 uniform isamplerBuffer u_SectionTimeInfo;
 #ifdef VULKAN
 layout(push_constant) uniform PC {
@@ -53,16 +51,12 @@ cgCaptureSize=vec2(1.0);
 cgDimensions=cgCaptureSize;
 _vert_init();
 vec3 translation = u_RegionOffset + _get_draw_translation(_draw_id);
-vec3 position = _vert_position + translation;
-#ifdef USE_FOG
+vec3 position = (_vert_position + translation) - u_CameraOffset;
 v_FragDistance = getFragDistance(position);
 int chunkId = int(_draw_id);
 int chunkFade = texelFetch(u_SectionTimeInfo, int((u_RegionID * 256u) + uint(chunkId))).r;
-int fadeTime = u_CurrentTime - chunkFade;
-float elapsed = float(fadeTime);
 float fade = clamp(float(u_CurrentTime - chunkFade) * u_FadePeriodInv, 0.0, 1.0);
-fadeFactor = (chunkFade < 0) ? 1.0 : fade;
-#endif
+v_fadeFactor = (chunkFade < 0) ? 1.0 : fade;
 gl_Position = u_ProjectionMatrix * u_ModelViewMatrix * vec4(position, 1.0);
 #ifndef OIT_ALPHA_ONLY
 v_Color = _vert_color * vec4(texture(u_LightTex, _vert_tex_light_coord).rgb,1.0);
@@ -71,11 +65,11 @@ v_Color = _vert_color;
 #endif
 v_TexCoord = (_vert_tex_diffuse_coord_bias * u_TexCoordShrink) + _vert_tex_diffuse_coord;
 cgNdc=gl_Position.xy/gl_Position.w;
-cgOffset=-fract(-u_RegionOffset);
+cgOffset=-fract(-u_RegionOffset)-u_CameraOffset;
 cgKind=0;cgId=0;cgPosition=vec3(0.0);cgCell=ivec3(0);
 int cgFace=0;
 cgKind=cgReadMarker(u_BlockTex,v_TexCoord,cgId,cgFace,cgFallback);
-if(cgKind==1 || cgKind==3)cgCell=ivec3(floor(_vert_position))+ivec3(round(translation-cgOffset))+ivec3(CG_GRID_HALF);
+if(cgKind==1 || cgKind==3)cgCell=ivec3(floor(_vert_position))+ivec3(round(translation-u_CameraOffset-cgOffset))+ivec3(CG_GRID_HALF);
 if(cgKind==3)cgPosition=_vert_position;
 if(cgKind==1 || cgKind==2){
 if(!cgEnabled(ivec2(CG_CAPTURE_SIZE))){gl_Position=vec4(2,2,2,1);return;}

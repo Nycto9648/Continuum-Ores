@@ -11,7 +11,7 @@
 layout(location = 0) in vec4 v_Color;
 layout(location = 1) in vec2 v_TexCoord;
 layout(location = 2) in vec2 v_FragDistance;
-layout(location = 3) in float fadeFactor;
+layout(location = 3) in float v_fadeFactor;
 uniform sampler2D u_BlockTex;
 #ifndef OIT_ALPHA_ONLY
 layout(location = 0) out vec4 fragColor;
@@ -26,7 +26,7 @@ vec4 fogColor = u_FogColor;
 #ifdef OIT_ALPHA_ONLY
 float factor = 1.0;
 #else
-float factor = fadeFactor;
+float factor = v_fadeFactor;
 #endif
 return _linearFog(color, v_FragDistance, fogColor, u_EnvironmentFog, u_RenderFog, factor);
 }
